@@ -10,9 +10,9 @@
 
 Spotify sync · word-by-word timing · emotion-aware highlights · camera, shake and particles
 
-<img src="docs/media/sky.png" width="100%" alt="Black screen with JavaScript code: a stanza function and a verse function whose strings and conditions are song lyrics; the words corazon, fuego, noche and cielo glow in pink, orange, purple and gold">
+<img src="docs/media/en-hero.png" width="100%" alt="Black screen with JavaScript code: a verse function and an async chorus function whose strings are song lyrics; night, heart, fire, forever, CRASH and heaven glow in their own colours while the last line is being typed">
 
-<sub>The demo lyrics after 25 seconds: each line is wrapped in real-looking code (<code>yield</code>, <code>await sing(...)</code>, <code>lyrics.push(...)</code>), and the words with feeling glow in their own colour.</sub>
+<sub>The English demo (<code>?local&demo=en</code>) at 27 seconds: verses become <code>function verse1()</code>, the chorus becomes <code>async function chorus()</code>, and the words with feeling glow in their own colour while the cursor types the line being sung.</sub>
 
 <br>
 
@@ -58,10 +58,14 @@ There is a trend of videos where song lyrics appear as if someone were programmi
 |---|---|---|
 | Spotify | lrclib.net, picked automatically for the current track | Your Spotify app |
 | Local (`?local`) | `letra.js`, in LRC format | `cancion.mp3` in the project folder |
+| English demo (`?local&demo=en`) | `demo-en.js`, original lyrics written for this project | none (silent clock) |
 
-<img src="docs/media/hack.png" width="100%" alt="Hacked mode: the code turns green on black with scanlines while a glitched line is typed">
+<p>
+<img src="docs/media/sky.png" width="49%" alt="Spanish demo: corazon, fuego, noche and cielo glowing in pink, orange, purple and gold">
+<img src="docs/media/hack.png" width="49%" alt="Hacked mode: the code turns green on black with scanlines while a glitched line is typed">
+</p>
 
-<sub>Hacked mode, switched on by <code>@hack</code> in the demo lyrics.</sub>
+<sub>Left: the Spanish demo, same code style. Right: hacked mode, switched on by <code>@hack</code> in the lyrics.</sub>
 
 ### Controls
 
@@ -90,7 +94,7 @@ cd SongsVSPlayer
 code .
 ```
 
-Right-click `index.html` and choose **Open with Live Server**. It opens at `http://127.0.0.1:5500`. Add `?local` to the URL to try the demo lyrics without Spotify.
+Right-click `index.html` and choose **Open with Live Server**. It opens at `http://127.0.0.1:5500`. Add `?local` to the URL to try the Spanish demo lyrics without Spotify, or `?local&demo=en` for the English one.
 
 To connect Spotify:
 

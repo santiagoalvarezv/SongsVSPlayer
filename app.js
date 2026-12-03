@@ -471,7 +471,10 @@
   //  MODO LOCAL (cancion.mp3 + letra.js)
   // ======================================================
   function initLocal() {
-    buildDocument(parseLetra(window.LETRA, window.SEGUNDOS_POR_LINEA || 3.5), window.TITULO || "lirik musik");
+    // index.html?local&demo=en usa la demo en inglés de demo-en.js
+    const demoEn = new URLSearchParams(location.search).get("demo") === "en" && window.DEMO_EN;
+    if (demoEn) buildDocument(parseLetra(demoEn.lyrics), demoEn.title);
+    else buildDocument(parseLetra(window.LETRA, window.SEGUNDOS_POR_LINEA || 3.5), window.TITULO || "lirik musik");
     audio.src = window.CANCION || "cancion.mp3";
     audio.addEventListener("canplay", () => { hasAudio = true; }, { once: true });
     audio.addEventListener("error", () => { hasAudio = false; });
