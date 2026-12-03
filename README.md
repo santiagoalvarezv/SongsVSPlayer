@@ -34,7 +34,7 @@ There is a trend of videos where song lyrics appear as if someone were programmi
 
 ## How it works
 
-<img src="docs/media/fire.png" width="100%" alt="The line await sing(&quot;no hay error que apague este fuego&quot;) has just been typed, with the word fuego glowing orange">
+<img src="docs/media/en-fire.png" width="100%" alt="The first verse has just been typed: const voice = &quot;and the fire never leaves the room&quot;, with fire glowing orange, heart pink and night purple">
 
 1. **Follow Spotify.** The page logs in with Spotify (OAuth with PKCE, no server and no secret) and asks the Web API every second which track is playing and at what position. The sound comes from your own Spotify app.
 2. **Get the lyrics.** For each new track it looks up time-synced lyrics (LRC) on [lrclib.net](https://lrclib.net). If only plain lyrics exist, it spreads them across the song.
@@ -61,11 +61,11 @@ There is a trend of videos where song lyrics appear as if someone were programmi
 | English demo (`?local&demo=en`) | `demo-en.js`, original lyrics written for this project | none (silent clock) |
 
 <p>
-<img src="docs/media/sky.png" width="49%" alt="Spanish demo: corazon, fuego, noche and cielo glowing in pink, orange, purple and gold">
-<img src="docs/media/hack.png" width="49%" alt="Hacked mode: the code turns green on black with scanlines while a glitched line is typed">
+<img src="docs/media/en-chorus.png" width="49%" alt="The chorus starts: yield &quot;stay with me forever in this code&quot; is being typed, with forever glowing gold">
+<img src="docs/media/en-hack.png" width="49%" alt="Hacked mode: the code turns green on black with scanlines while the glitched line with CRASH is typed">
 </p>
 
-<sub>Left: the Spanish demo, same code style. Right: hacked mode, switched on by <code>@hack</code> in the lyrics.</sub>
+<sub>Left: the chorus opens as <code>async function chorus()</code> and <i>forever</i> lights up gold. Right: hacked mode, switched on by <code>@hack</code> in the lyrics, with the line glitching.</sub>
 
 ### Controls
 

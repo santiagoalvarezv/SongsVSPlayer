@@ -8,7 +8,9 @@ window.DEMO_EN = {
 [00:07.60] my heart is running on a loop
 [00:11.00] and the fire never leaves the room
 [00:15.80] stay with me forever in this code
-[00:19.00] I would CRASH before I let you go
+[00:18.90] @hack
+[00:19.00] !I would CRASH before I let you go
+[00:22.30] @normal
 [00:22.40] stay with me forever in this code
 [00:25.60] we can touch the heaven from the floor
 `,
