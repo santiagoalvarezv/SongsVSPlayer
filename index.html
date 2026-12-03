@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lirik musik</title>
+<style>
+  :root {
+    --txt: #d4d4d4; --kw: #569cd6; --fn: #dcdcaa; --str: #ce9178; --var: #9cdcfe;
+    --type: #4ec9b0; --num: #b5cea8; --ctrl: #c586c0; --cmt: #6a9955; --pun: #ffd700;
+    --pun2: #da70d6; --pun3: #179fff; --gutter: #3b3b3b; --gutter-on: #c6c6c6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; overflow: hidden; }
+  body { color: var(--txt); cursor: default; }
+
+  #viewport { position: fixed; inset: 0; overflow: hidden; background: #000; }
+  #stage { position: absolute; inset: 0; transform-origin: 40% 42%; will-change: transform; }
+  #camera { position: absolute; left: 0; top: 0; will-change: transform;
+    font-family: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+    font-size: clamp(18px, 2.3vw, 34px); line-height: 1.6; white-space: pre; }
+
+  .row { display: flex; min-height: 1.6em; transition: opacity .25s; }
+  .row.future { opacity: 0; }
+  .row.past { opacity: .5; }
+    .row .ln { display: none; }
+  .code { position: relative; }
+
+  .kw { color: var(--kw); } .fn { color: var(--fn); } .str { color: var(--str); }
+  .var { color: var(--var); } .type { color: var(--type); } .num { color: var(--num); }
+  .ctrl { color: var(--ctrl); } .cmt { color: var(--cmt); font-style: italic; }
+  .pun { color: var(--pun); } .pun2 { color: var(--pun2); } .pun3 { color: var(--pun3); }
+  .plain { color: var(--txt); } .op { color: #d4d4d4; }
+
+  .tok { display: inline-block; white-space: pre; }
+  .word-zoom { animation: zoom .45s cubic-bezier(.2,1.6,.4,1); transform-origin: 30% 60%; }
+  @keyframes zoom {
+    0% { transform: scale(1.6); text-shadow: 0 0 16px currentColor; }
+    100% { transform: scale(1); text-shadow: 0 0 0 transparent; }
+  }
+
+  #cursor { display: inline-block; width: 0.16em; height: 1.25em; background: #f0f0f0;
+    vertical-align: -0.25em; margin-left: 2px; border-radius: 1px; animation: blink 1s steps(1) infinite; }
+  #cursor.typing { animation: none; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* palabras importantes */
+  .hot { font-weight: 700; color: var(--hc); text-shadow: 0 0 10px var(--hc), 0 0 24px var(--hc); font-style: normal; }
+  .hot-love { --hc: #ff3d7f; } .hot-fire { --hc: #ff8a1f; } .hot-sad { --hc: #4da8ff; }
+  .hot-night { --hc: #b26bff; } .hot-sky { --hc: #ffd54a; } .hot-hook { --hc: #00e5ff; } .hot-shout { --hc: #ff3b3b; }
+  .row.past .hot { text-shadow: 0 0 6px var(--hc); }
+  .slam { animation: slam .6s cubic-bezier(.2,1.8,.3,1); transform-origin: 50% 60%; }
+  @keyframes slam {
+    0% { transform: scale(2.6) rotate(-8deg); filter: brightness(2.5); }
+    35% { transform: scale(.85) rotate(3deg); }
+    60% { transform: scale(1.12) rotate(-1deg); }
+    100% { transform: scale(1) rotate(0); filter: brightness(1); }
+  }
+  .row.active .hot:not(.slam) { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { text-shadow: 0 0 16px var(--hc), 0 0 40px var(--hc); } }
+
+  /* entrada de cada línea y estribillo */
+  .row.enter .code { animation: enter .35s cubic-bezier(.2,1.2,.4,1); }
+  @keyframes enter { from { transform: translateX(-0.6em); opacity: 0; filter: blur(3px); } }
+  .row.chorus .tok:not(.hot) { text-shadow: 0 0 8px currentColor; }
+
+  /* destello y partículas */
+  #flash { position: fixed; inset: 0; pointer-events: none; opacity: 0; z-index: 2; }
+  #flash.on { animation: flash .7s ease-out; }
+  @keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+  #fx { position: fixed; inset: 0; pointer-events: none; z-index: 3; }
+  .pt { position: fixed; transform: translate(-50%, -50%); animation: fly .95s cubic-bezier(.1,.7,.3,1) forwards;
+    text-shadow: 0 0 8px currentColor; }
+  @keyframes fly { to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.2) rotate(var(--r)); opacity: 0; } }
+
+  /* glitch */
+  .row.glitch .code { animation: jitter .18s infinite; }
+  .row.glitch .tok { text-shadow: 2px 0 rgba(255,0,60,.85), -2px 0 rgba(0,255,255,.85); }
+  @keyframes jitter {
+    0%,100% { transform: translate(0,0); clip-path: inset(0 0 0 0); }
+    20% { transform: translate(-2px,1px); clip-path: inset(10% 0 40% 0); }
+    40% { transform: translate(3px,-1px); clip-path: inset(0 0 0 0); }
+    60% { transform: translate(-1px,0); clip-path: inset(55% 0 5% 0); }
+    80% { transform: translate(1px,1px); clip-path: inset(0 0 0 0); }
+  }
+
+  /* modo hackeado */
+  body.hacked-mode .tok, body.hacked-mode .ln { color: #39ff14 !important; text-shadow: 0 0 6px #39ff14; }
+  body.hacked-mode #viewport::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.3) 0 2px, transparent 2px 4px);
+    animation: flicker .12s infinite; }
+  @keyframes flicker { 50% { opacity: .75; } }
+
+  /* pantalla de inicio */
+  #start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: #000; z-index: 10; cursor: pointer; }
+  #start .term { font-family: "Cascadia Code", Consolas, monospace; font-size: 20px; color: #ccc; }
+  #start .p { color: #16c60c; }
+  #start .h { color: #555; font-size: 13px; margin-top: 14px; }
+  #startCursor { animation: blink 1s steps(1) infinite; }
+  #start.hide { display: none; }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage"><div id="camera"></div></div></div>
+<div id="flash"></div>
+<div id="fx"></div>
+
+<div id="start">
+  <div class="term">
+    <div><span class="p">PS C:\Cancionesgod&gt;</span> <span id="startCmd">node letra.js</span><span id="startCursor">▌</span></div>
+    <div class="h" id="startHint">clic o Enter para ejecutar</div>
+  </div>
+</div>
+
+<audio id="audio" preload="auto"></audio>
+<script src="config.js"></script>
+<script src="config.local.js"></script>
+<script src="letra.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
